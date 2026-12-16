@@ -1,6 +1,8 @@
 # M346-Projektarbeit-Schwob_Buenter_Bernauer
 ## Inhaltsverzeichnis
 - [Idee, Sinn und Zweck](#idee-sinn-und-zweck)
+- [Architektur](#architektur)
+- [Skriptablauf](#skriptablauf)
 - [Aufgabenverteilung](#aufgabenverteilung)
 - [Voraussetzungen](#voraussetzungen)
 - [Installation WSL](#installation-wsl)
@@ -9,6 +11,7 @@
 - [Anleitung zur Inbetriebnahme](#anleitung-zur-inbetriebnahme)
 - [Ausführung Skript](#ausführung-skript)
 - [Installation Nextcloud](#installation-nextcloud)
+- [Aufräumen](#aufräumen)
 
 
 ## Weitere wichtige Dateien
@@ -27,6 +30,10 @@ Wir setzen Nextcloud über das Archiv auf. Das Ganze läuft als Infrastructure a
 ## Idee, Sinn und Zweck
 Der Sinn und Zweck dieses Projekts ist es, ein Skript zu bauen und zu dokumentieren, welches automatisiert eine Erstkonfiguration aufsetzt. Sie ist auf Reproduzierbarkeit ausgelegt.
 
+Der Auftrag bzw. die Idee war es, eine Archiv Version von Nextcloud und einen Datenbank Server auf zwei separaten EC2-Instanzen zu installieren, diese korrekt zu konfigurieren und die nötigen Daten auszugeben, damit man nur noch die Installation per Web-Interface machen muss.
+
+Wir haben uns also entschieden, das Skript mit 2 Cloud-Init Dateien integriert zu bauen, damit man die Cloud-Init Dateien nicht zusätzlich herunterladen muss. 
+
 ## Architektur
 
 ```mermaid
@@ -44,11 +51,7 @@ flowchart LR
 
 *Tabelle 1: Offene Ports.*
 
-Der Auftrag bzw. die Idee war es, eine Archiv Version von Nextcloud und einen Datenbank Server auf zwei separaten EC2-Instanzen zu installieren, diese korrekt zu konfigurieren und die nötigen Daten auszugeben, damit man nur noch die Installation per Web-Interface machen muss.
-
-Wir haben uns also entschieden, das Skript mit 2 Cloud-Init Dateien integriert zu bauen, damit man die Cloud-Init Dateien nicht zusätzlich herunterladen muss. 
-
-Hier folgt der grobe Skript Ablauf:
+## Skriptablauf
 1. Sicherheitsgruppen und Port-Regeln erstellen
 2. Datenbankserver mit seiner Cloud-Init-Datei starten
 3. Webserver mit seiner Cloud-Init-Datei starten
@@ -58,11 +61,11 @@ Hier folgt der grobe Skript Ablauf:
 ## Aufgabenverteilung
 | Person | Aufgabe | Geplant | Effektiv |
 |---|---|---|---|
-| Janis Bünter | Skript (mithilfe von [Google Gemini](https://gemini.google.com)), Schlusskontrolle | 6 h | 8 h |
+| Janis Bünter | Skript (mithilfe von [Google Gemini](https://gemini.google.com)), zweiter Testdurchgang mit Screenshots, Schlusskontrolle | 6 h | 8 h |
 | Joel Bernauer | [Testfälle und Testprotokoll](testprotokoll.md) | 2 h | 1 h |
-| Yanic Schwob | Ausführen und Testen des Skripts mit AWS, Verbesserungsideen am Skript umsetzen, Testen von Nextcloud, Anpassen des README bezüglich Anleitung Inbetriebnahme des Skript, Dokumentation via WSL und GUI, Verwaltung und Erstellen des Git-Labs,  | 5 h | 7 h |
+| Yanic Schwob | Ausführen und Testen des Skripts mit AWS, Verbesserungsideen am Skript umsetzen, Testen von Nextcloud, Anpassen des README bezüglich Anleitung Inbetriebnahme des Skript, Dokumentation via WSL und GUI, Verwaltung und Erstellen des Git-Labs | 5 h | 7 h |
 
-*Tabelle 1: Aufgaben und Zeitaufwand, nachträglich erfasst.*
+*Tabelle 2: Aufgaben und Zeitaufwand, nachträglich erfasst.*
 
 ## Voraussetzungen
 Für das reibungslose Ausführen unseres Skriptes empfehlen wir folgende Schritte.
@@ -79,7 +82,7 @@ Dies installiert die Ubuntu CLI, sie ist per ```wsl``` aufrufbar.
 
 ---
 ### Installation AWS-CLI
-Die Installation stellt dem Skript die nötigen Befehle zur Verfügung, um mit dem AWS Lab zu kommunizieren. Sie erleichtern viel Arbeit und ist für Automationszwecke essenziell, da man sonst alles über das Web-UI managen müsste.
+Die Installation stellt dem Skript die nötigen Befehle zur Verfügung, um mit dem AWS Lab zu kommunizieren. Ohne sie müsste man alles über das Web-UI erledigen.
 
 Für den nächsten Befehl ist unzip wichtig:
 
@@ -96,7 +99,6 @@ sudo ./aws/install
 
 Die Vollständigkeit der Installation kann mit ```aws --version``` überprüft werden.
 
-Danach kann man seine Einstellungen konfigurieren.
 Mehr Infos finden Sie auf der offiziellen Dokumentation von AWS: [Dokumentation AWS-CLI](https://aws.amazon.com/de/cli/)
 
 
@@ -113,6 +115,7 @@ Danach muss man dem Skript Rechte zum Ausführen geben:
 ````bash
 chmod +x deploy_nextcloud.sh
 ````
+
 ## Anleitung zur Inbetriebnahme
 ### AWS einrichten
 Bevor man das Skript ausführen kann, muss man zuerst ein paar wichtige Sachen auf dem AWS Portal fertig stellen. Diese Schritte werden folgend aufgelistet:
@@ -146,8 +149,6 @@ aws_secret_access_key=<DEIN_SECRET_ACCESS_KEY>
 aws_session_token=<DEIN_SESSION_TOKEN>
 ````
 
-Das Skript verlangt nicht die Definitionswerte, nur die Werte nach dem '=', also <DEIN_ACCESS_TOKEN>, etc.
-
 Danach fragt es nach der Region, Standard bei unserem Lab ist 'us-east-1'. 
 
 Die Keypair Abfrage kann man in unserem Fall leer lassen.
@@ -163,6 +164,7 @@ Sobald Nextcloud bereit ist, erscheinen die IP-Adressen und Zugangsdaten:
 ![Ausgabe nach dem Start](Bilder/ausgabe_skript.png)
 
 *Abbildung 3: Ausgabe am Ende.*
+
 ## Installation Nextcloud
 Das Skript ist fertig, nun kann man über die ausgegebene Web-URL (`https://<IP_VON_NEXTCLOUD>`) auf die Nextcloud Einrichtung zugreifen. Hier muss man nur die Daten die am Ende des Skripts im Terminal ausgegeben wurden, hineinkopieren.
 
@@ -175,7 +177,7 @@ Das Skript ist fertig, nun kann man über die ausgegebene Web-URL (`https://<IP_
 | Datenbank-Name | «Datenbankname» aus dem Terminal |
 | Datenbank-Host | «DB Private IP» aus dem Terminal |
 
-*Tabelle 2: Angaben für den Installationsassistenten.*
+*Tabelle 3: Angaben für den Installationsassistenten.*
 
 ## Aufräumen
 Nach dem Testen in der AWS-Konsole beide EC2-Instanzen beenden und danach die zwei Security Groups löschen.

@@ -128,7 +128,7 @@ Danach startet das Skript den Server mit `aws ec2 run-instances` und gibt ihm di
 
 ## 7. Webserver starten
 
-*Zeilen 154 bis 202, Anzeige `[3/5]`*
+*Zeilen 154 bis 211, Anzeige `[3/5]`*
 
 Auch der Webserver erhält eine Cloud-Init-Datei. Er führt diese Schritte aus:
 
@@ -137,13 +137,14 @@ Auch der Webserver erhält eine Cloud-Init-Datei. Er führt diese Schritte aus:
 3. Die Dateien dem Benutzer `www-data` geben, unter dem Apache läuft.
 4. Den Startordner von Apache auf `/var/www/nextcloud/` ändern. Deshalb erscheint Nextcloud direkt unter der IP und nicht unter `/nextcloud`.
 5. HTTPS mit einem selbst signierten Zertifikat einschalten.
-6. Apache neu starten.
+6. Mit `AllowOverride All` die Schutzdatei `.htaccess` von Nextcloud aktivieren, damit niemand ohne Login auf Dateien zugreifen kann.
+7. Apache neu starten.
 
 Nach dem Startbefehl löscht das Skript beide temporären Cloud-Init-Dateien vom eigenen Computer, weil darin Passwörter stehen. Danach fragt es die öffentliche IP des Webservers ab.
 
 ## 8. Warten, bis alles bereit ist
 
-*Zeilen 204 bis 209, Anzeige `[4/5]`*
+*Zeilen 213 bis 218, Anzeige `[4/5]`*
 
 Ein gestarteter Server ist noch nicht fertig eingerichtet. Das Skript wartet deshalb zweimal:
 
@@ -154,7 +155,7 @@ Das `&` am Zeilenende startet den Befehl im Hintergrund, damit gleichzeitig die 
 
 ## 9. Zugangsdaten ausgeben
 
-*Zeilen 211 bis 230, Anzeige `[5/5]`*
+*Zeilen 220 bis 239, Anzeige `[5/5]`*
 
 Zum Schluss zeigt das Skript alles an, was man für die Einrichtung braucht:
 
@@ -171,7 +172,6 @@ Das Admin-Konto existiert zu diesem Zeitpunkt noch nicht. Man legt es im Install
 
 ## Bekannte Einschränkungen
 
-- **Dateien ohne Login abrufbar:** Apache beachtet die Schutzdatei `.htaccess` von Nextcloud nicht. Hochgeladene Dateien sind deshalb über `/data/` erreichbar. Die Lösung wäre `AllowOverride All` in der Apache-Konfiguration.
 - **Abbruch beim Warten:** Schlägt das Warten in Schritt 8 fehl, beendet `set -e` das Skript sofort. Die Zugangsdaten werden dann nicht angezeigt, die Server laufen aber weiter.
 - **Zertifikatswarnung:** Das Zertifikat ist selbst signiert, deshalb warnt der Browser beim ersten Aufruf.
 - **Kein automatisches Aufräumen:** Die Server und Security Groups muss man nach dem Testen selbst in AWS löschen.

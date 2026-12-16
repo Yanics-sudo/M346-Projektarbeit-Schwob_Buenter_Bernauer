@@ -170,6 +170,14 @@ packages:
   - php8.3-intl
   - php8.3-bcmath
   - libapache2-mod-php8.3
+write_files:
+  - path: /etc/apache2/conf-available/nextcloud.conf
+    content: |
+      <Directory /var/www/nextcloud/>
+          Require all granted
+          AllowOverride All
+          Options FollowSymLinks MultiViews
+      </Directory>
 runcmd:
   - wget -q https://download.nextcloud.com/server/releases/latest.zip -O /tmp/nextcloud.zip
   - unzip -q /tmp/nextcloud.zip -d /var/www/
@@ -179,6 +187,7 @@ runcmd:
   - sed -i 's|DocumentRoot /var/www/html.*|DocumentRoot /var/www/nextcloud/|' /etc/apache2/sites-available/default-ssl.conf
   - a2enmod ssl rewrite headers env dir mime
   - a2ensite default-ssl
+  - a2enconf nextcloud
   - systemctl restart apache2
 EOF
 
