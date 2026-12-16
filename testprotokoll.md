@@ -8,7 +8,7 @@ Testperson: Joel Bernauer
 
 Umgebung: AWS Academy Learner Lab, Skript in Ubuntu (WSL) gestartet
 
-Browser: Brave (hauptsächlich), Edge und Chrome
+Browser: Brave (Main), Edge und Chrome
 
 ## Test 1: Skript ohne Fehler ausführen
 
