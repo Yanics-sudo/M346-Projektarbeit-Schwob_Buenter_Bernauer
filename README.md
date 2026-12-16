@@ -1,7 +1,22 @@
 # M346-Projektarbeit-Schwob_Buenter_Bernauer
 ## Inhaltsverzeichnis
-[Deploy Skript](deploy_nextcloud.sh)
-[Erklärung des Skriptes](pseudo.code.md)
+- [Idee, Sinn und Zweck](#idee-sinn-und-zweck)
+- [Aufgabenverteilung](#aufgabenverteilung)
+- [Voraussetzungen](#voraussetzungen)
+- [Installation WSL](#installation-wsl)
+- [Installation AWS-CLI](#installation-aws-cli)
+- [Installation Git (Optional)](#installation-git-optional)
+- [Installation des Skriptes](#installation-des-skriptes)
+- [Anleitung zur Inbetriebnahme](#anleitung-zur-inbetriebnahme)
+- [Ausführung Skript](#ausführung-skript)
+- [Installation Nextcloud](#installation-nextcloud)
+
+
+## Weitere wichtige Dateien
+- [Deploy Skript](deploy_nextcloud.sh)
+- [Erklärung des Skriptes](pseudo.code.md)
+- [Testfälle und Testprotokolle](testprotokoll.md)
+- Alle Bilder sind in ./Bilder abgelegt
 
 Dieses Repository enthält die Konfigurationsdateien, Automatisierungsskripte sowie die Dokumentation für unser Projekt im **Modul 346 (Cloudlösungen konzipieren und realisieren)**
 In dieser Datei befinden sich die grobe Infrastruktur, die Anleitung zur Ausführung der Skripte und Testfälle. Für eine genaue Erklärung des deploy_nextcloud.sh Skriptes.
@@ -32,7 +47,7 @@ Joel Bernauer führte die [Testfälle](testprotokoll.md) durch.
 Yanic Schwob war zuständig für das Managen des AWS-Labs und der Struktur des README.md.
 Zum Schluss hat Janis Bünter nochmal das gesamte Repository kontrolliert und korrigiert, bevor es zur Bewertung abgegeben wurde.
 
-## Voraussetzungen für das reibungslose Ausführen des Skriptes
+## Voraussetzungen
 Für das reibungslose Ausführen unseres Skriptes empfehlen wir folgende Schritte.
 
 ### Installation WSL
