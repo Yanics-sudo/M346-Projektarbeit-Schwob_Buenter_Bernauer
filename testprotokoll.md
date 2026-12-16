@@ -58,4 +58,4 @@ $\color{red}{\textbf{Nicht gelungen}}$
 ## Fazit
 
 Sieben von acht Tests sind gelungen. Das Skript stellt eine funktionierende Nextcloud mit separater Datenbank bereit. Vor einem echten Betrieb müssten noch die Sicherheitslücke aus Test 8 behoben und ein offizielles Zertifikat eingerichtet werden.
-EOF
+
