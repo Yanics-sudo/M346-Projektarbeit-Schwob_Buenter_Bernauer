@@ -42,10 +42,13 @@ Hier folgt der grobe Skript Ablauf:
 - Es wartet, bis Nextcloud funktionsbereit ist und gibt die Daten im Terminal aus
 
 ## Aufgabenverteilung
-Janis Bünter hat das Skript mithilfe von KI [Google Gemini](gemini.google.com) geschrieben.
-Joel Bernauer führte die [Testfälle](testprotokoll.md) durch.
-Yanic Schwob war zuständig für das Managen des AWS-Labs und der Struktur des README.md.
-Zum Schluss hat Janis Bünter nochmal das gesamte Repository kontrolliert und korrigiert, bevor es zur Bewertung abgegeben wurde.
+| Person | Aufgabe | Geplant | Effektiv |
+|---|---|---|---|
+| Janis Bünter | Skript (mithilfe von [Google Gemini](https://gemini.google.com)), Schlusskontrolle | 6 h | 8 h |
+| Joel Bernauer | [Testfälle und Testprotokoll](testprotokoll.md) | 2 h | 1 h |
+| Yanic Schwob | AWS-Lab, Struktur des README | 2 h | 3 h |
+
+*Tabelle 1: Aufgaben und Zeitaufwand, nachträglich erfasst.*
 
 ## Voraussetzungen
 Für das reibungslose Ausführen unseres Skriptes empfehlen wir folgende Schritte.
@@ -152,14 +155,26 @@ Die Keypair Abfrage kann man in unserem Fall leer lassen.
 
 Dass Skript wird schlussendlich ausgeführt.
 
-SCREENSHOTS
-In den Screenshots kann man sehen, wie schlussendlich das Terminal aussieht, sobald das Skript fertig ist.
+![Screenshot vom Terminal, Warteanimation während das Skript den Nextcloud Server hochfährt](https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer/blob/main/Bilder/warten.png)
+
+
+In dem Screenshot kann man sehen, wie schlussendlich das Terminal aussieht, sobald das Skript fertig ist.
 Hinweis: Das Skript gibt die Login Daten für die Installation erst aus, wenn der Nextcloud Server funktionsfähig ist.
 
 Es folgen die IP, Datenbank User und das Datenbank Passwort.
 
+![Schlussausgabe des Skriptes, zeigt Logindaten an](https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer/blob/main/Bilder/ausgabe_skript.png)
+
 ## Installation Nextcloud
 Das Skript ist fertig, nun kann man über die ausgegebene Web-URL (`https://<IP_VON_NEXTCLOUD>`) auf die Nextcloud Einrichtung zugreifen. Hier muss man nur die Daten die am Ende des Skripts im Terminal ausgegeben wurden, hineinkopieren.
 
-Die Daten für den Admin Benutzer (Das erste, was man angeben soll), sind frei zu bestimmen.
+| Feld im Assistenten | Was eintragen? |
+|---|---|
+| Admin-Benutzer und Passwort | Frei wählbar |
+| Datenbank | MySQL/MariaDB |
+| Datenbank-Benutzer | «DB-Benutzer» aus dem Terminal |
+| Datenbank-Passwort | «DB-Passwort» aus dem Terminal |
+| Datenbank-Name | «Datenbankname» aus dem Terminal |
+| Datenbank-Host | «DB Private IP» aus dem Terminal |
 
+*Tabelle 2: Angaben für den Installationsassistenten.*
