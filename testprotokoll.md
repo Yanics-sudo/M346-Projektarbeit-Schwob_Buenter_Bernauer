@@ -4,7 +4,7 @@ Mit diesen Tests haben wir geprüft, ob unsere Nextcloud-Umgebung nach dem Ausf�
 
 Testdatum: 16.12.2026
 
-Testperson: Joel
+Testperson: Joel Bernauer
 
 Umgebung: AWS Academy Learner Lab, Skript in Ubuntu (WSL) gestartet
 
@@ -12,49 +12,49 @@ Browser: Brave (hauptsächlich), Edge und Chrome
 
 ## Test 1: Skript ohne Fehler ausführen
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Das Skript lief bis zum Schluss durch und hat die Zugangsdaten in der Konsole ausgegeben.
 
 ## Test 2: HTTPS-Verbindung
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Nextcloud ist über `https://` erreichbar. Die Zertifikatswarnung im Browser ist normal, weil das Zertifikat selbst signiert ist.
 
 ## Test 3: Installationsassistent
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Der Assistent erschien beim Aufruf der öffentlichen IP und die Installation konnte abgeschlossen werden.
 
 ## Test 4: Verbindung zur Datenbank
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Nextcloud konnte mit den Angaben aus der Konsole eingerichtet werden. Ohne Verbindung zur Datenbank wäre das nicht möglich.
 
 ## Test 5: Anmeldung in Nextcloud
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Die Anmeldung hat funktioniert und die Oberfläche wurde geladen.
 
 ## Test 6: Daten übertragen
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Dateien konnten übertragen werden und waren danach in Nextcloud verfügbar.
 
 ## Test 7: Gruppencall
 
-**Gelungen**
+$\color{green}{\textsf{Gelungen}}$
 
 Mehrere Personen konnten gleichzeitig am gleichen Call teilnehmen.
 
 ## Test 8: Zugriff auf Dateien ohne Login
 
-**Nicht gelungen**
+$\color{red}{\textsf{Nicht gelungen}}$
 
 ## Fazit
 
