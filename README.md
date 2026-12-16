@@ -17,7 +17,7 @@ Um das Projekt fehlerfrei in Betrieb zu nehmen folgende Schritte der Reihenfolge
 5. AWS Tokens einzeln kopieren
 
 ### Skript in Linux oder Windows mit WSL Ubuntu in Betrieb nehmen
-1. WSL starten und das Repository klonen (`git clone <REPOSITORY-URL>` und in den Ordner wechseln) oder den Inhalt des Skriptes `deploy_nextcloud.sh` einfügen.
+1. WSL starten und das Repository klonen (`git clone <https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer.git>` und in den Ordner wechseln) oder den Inhalt des Skriptes `deploy_nextcloud.sh` einfügen.
 2. Falls keine Rechte zum Ausführen -> `chmod +x deploy_nextcloud.sh`
 3. Skript mit `./deploy_nextcloud.sh` starten und die drei Tokens nacheinander in die Konsole kopieren
 4. Region einstellen (`us-east-1`) und Key-Pairs mit Enter überspringen
@@ -25,8 +25,7 @@ Um das Projekt fehlerfrei in Betrieb zu nehmen folgende Schritte der Reihenfolge
 Danach läuft das Skript durch und gibt am Ende alle IPs, User und Passwörter aus.
 
 ### Nextcloud im Browser einrichten
-1. Die ausgegebene Web-URL (`https://<WEB_PUBLIC_IP>`) im Browser öffnen und die Zertifikatswarnung bestätigen.
-2. Im Installationsassistenten Admin-Benutzer und Passwort festlegen und unten bei **Speicher & Datenbank** auf **MySQL/MariaDB** wechseln.
-3. Die ausgegebenen Datenbank-Daten (`nextcloud_db`, `nc_user`, DB-Passwort sowie die **DB Private IP** als Host) eintragen und die Installation abschliessen.
+1. Die ausgegebene Web-URL (`https://IP von WSL`) im Browser öffnen und die Zertifikatswarnung bestätigen.
+2. Im Installationsassistenten Admin-Benutzer und Passwort festlegen.
 
 Viel Spass mit Nextcloud
