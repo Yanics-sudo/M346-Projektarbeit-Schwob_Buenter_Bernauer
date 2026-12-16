@@ -27,17 +27,33 @@ Wir setzen Nextcloud über das Archiv auf. Das Ganze läuft als Infrastructure a
 ## Idee, Sinn und Zweck
 Der Sinn und Zweck dieses Projekts ist es, ein Skript zu bauen und zu dokumentieren, welches automatisiert eine Erstkonfiguration aufsetzt. Sie ist auf Reproduzierbarkeit ausgelegt.
 
+## Architektur
+
+```mermaid
+flowchart LR
+    U[Benutzer] -->|HTTP 80 / HTTPS 443| W[Webserver<br>Apache, PHP, Nextcloud]
+    W -->|Port 3306, private IP| D[(MariaDB<br>separater Server)]
+```
+
+*Abbildung 1: Nur der Webserver darf auf die Datenbank zugreifen.*
+
+| Server | Port | Zugriff von |
+|---|---|---|
+| Webserver | 22 (SSH), 80 (HTTP), 443 (HTTPS) | überall |
+| Datenbank | 3306 (MariaDB) | nur Webserver |
+
+*Tabelle 1: Offene Ports.*
+
 Der Auftrag bzw. die Idee war es, eine Archiv Version von Nextcloud und einen Datenbank Server auf zwei separaten EC2-Instanzen zu installieren, diese korrekt zu konfigurieren und die nötigen Daten auszugeben, damit man nur noch die Installation per Web-Interface machen muss.
 
 Wir haben uns also entschieden, das Skript mit 2 Cloud-Init Dateien integriert zu bauen, damit man die Cloud-Init Dateien nicht zusätzlich herunterladen muss. 
 
 Hier folgt der grobe Skript Ablauf:
-- Es erstellt die nötigen Port-Regeln und Sicherheitsgruppen
-- Es erstellt 2 EC2-Instanzen
-- Es speichert die beiden Cloud-Init Dateien lokal unter ```/tmp/nc_db_cloud_init.yaml``` und ```/tmp/nc_web_cloud_init.yaml```
-- Es startet die beiden EC2-Instanzen mit den Cloud-Init Dateien
-- Es löscht die Cloud-Init Dateien wieder
-- Es wartet, bis Nextcloud funktionsbereit ist und gibt die Daten im Terminal aus
+1. Sicherheitsgruppen und Port-Regeln erstellen
+2. Datenbankserver mit seiner Cloud-Init-Datei starten
+3. Webserver mit seiner Cloud-Init-Datei starten
+4. Temporäre Cloud-Init-Dateien löschen
+5. Warten, bis Nextcloud bereit ist, und die Zugangsdaten ausgeben
 
 ## Aufgabenverteilung
 | Person | Aufgabe | Geplant | Effektiv |
@@ -68,7 +84,7 @@ Die Installation stellt dem Skript die nötigen Befehle zur Verfügung, um mit d
 Für den nächsten Befehl ist unzip wichtig:
 
 ````bash
-sudo apt install -y curl unzip
+sudo apt update && sudo apt install -y curl unzip
 ````
 
 Die AWS-CLI installiert man durch folgende Befehle auf der Ubuntu CLI:
@@ -80,7 +96,7 @@ sudo ./aws/install
 
 Die Vollständigkeit der Installation kann mit ```aws --version``` überprüft werden.
 
-Danach kann man seinen Account bzw. seine Einstellungen konfigurieren.
+Danach kann man seine Einstellungen konfigurieren.
 Mehr Infos finden Sie auf der offiziellen Dokumentation von AWS: [Dokumentation AWS-CLI](https://aws.amazon.com/de/cli/)
 
 
@@ -119,7 +135,7 @@ Soweit sollten mindestens folgende Schritte erledigt sein:
 
 Das Skript kann man durch ```./deploy_nextcloud.sh``` ausführen.
 
-Es öffnet sich ein Terminal, in dem es als erstes nach den Tokens fragt.
+Das Skript fragt zuerst nach den Tokens.
 Hier muss man die Tokens aus dem letzten Schritt kopieren.
 
 **Dabei ist wichtig zu beachten, dass das Skript nur die Werte nach dem '=' verlangt. Auf dem Web-Interface wird etwas stehen wie:**
@@ -136,17 +152,17 @@ Danach fragt es nach der Region, Standard bei unserem Lab ist 'us-east-1'.
 
 Die Keypair Abfrage kann man in unserem Fall leer lassen.
 
-![Screenshot vom Terminal, Warteanimation während das Skript den Nextcloud Server hochfährt](https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer/blob/main/Bilder/warten.png)
+Während das Skript läuft, zeigt es den aktuellen Schritt an:
 
-Das Skript wird schlussendlich ausgeführt.
+![Warteanimation des Skripts](Bilder/warten.png)
 
-In dem Screenshot kann man sehen, wie schlussendlich das Terminal aussieht, sobald das Skript fertig ist.
-Hinweis: Das Skript gibt die Login Daten für die Installation erst aus, wenn der Nextcloud Server funktionsfähig ist.
+*Abbildung 2: Das Skript wartet auf die AWS-Server.*
 
-Es folgen die IP, Datenbank User und das Datenbank Passwort.
+Sobald Nextcloud bereit ist, erscheinen die IP-Adressen und Zugangsdaten:
 
-![Schlussausgabe des Skriptes, zeigt Logindaten an](https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer/blob/main/Bilder/ausgabe_skript.png)
+![Ausgabe nach dem Start](Bilder/ausgabe_skript.png)
 
+*Abbildung 3: Ausgabe am Ende.*
 ## Installation Nextcloud
 Das Skript ist fertig, nun kann man über die ausgegebene Web-URL (`https://<IP_VON_NEXTCLOUD>`) auf die Nextcloud Einrichtung zugreifen. Hier muss man nur die Daten die am Ende des Skripts im Terminal ausgegeben wurden, hineinkopieren.
 
@@ -160,3 +176,6 @@ Das Skript ist fertig, nun kann man über die ausgegebene Web-URL (`https://<IP_
 | Datenbank-Host | «DB Private IP» aus dem Terminal |
 
 *Tabelle 2: Angaben für den Installationsassistenten.*
+
+## Aufräumen
+Nach dem Testen in der AWS-Konsole beide EC2-Instanzen beenden und danach die zwei Security Groups löschen.
