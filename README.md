@@ -17,12 +17,14 @@
 - [Erklärung des Skriptes](pseudo.code.md)
 - [Testfälle und Testprotokolle](testprotokoll.md)
 - Alle Bilder sind in ./Bilder abgelegt
-
-Dieses Repository enthält die Konfigurationsdateien, Automatisierungsskripte sowie die Dokumentation für unser Projekt im **Modul 346 (Cloudlösungen konzipieren und realisieren)**
-In dieser Datei befinden sich die grobe Infrastruktur, die Anleitung zur Ausführung der Skripte und Testfälle. Für eine genaue Erklärung des deploy_nextcloud.sh Skriptes.
+  
+---
 
 Diese Projektarbeit wurde im Modul 346 von Yanic Schwob, Janis Bünter und Joel Bernauer durchgeführt.
 Dieses Repository enthält das Automatisierungsskript sowie die Dokumentation für unser Projekt im Modul 346 (Cloudlösungen konzipieren und realisieren)
+
+Dieses Repository enthält die Konfigurationsdateien, Automatisierungsskripte sowie die Dokumentation für unser Projekt im **Modul 346 (Cloudlösungen konzipieren und realisieren)**
+In dieser Datei befinden sich die grobe Infrastruktur, die Anleitung zur Ausführung der Skripte und Testfälle. Für eine genaue Erklärung des deploy_nextcloud.sh Skriptes.
 
 Wir setzen Nextcloud über das Archiv auf. Das Ganze läuft als Infrastructure as Code (IaC), damit man es in der Cloud sauber und reproduzierbar hochziehen kann. Der Webserver und die Datenbank laufen auf getrennten Servern, und die DB ist nur über eine interne IP erreichbar.
 
@@ -139,7 +141,7 @@ Das Skript kann man durch ```./deploy_nextcloud.sh/``` ausführen.
 Es öffnet sich ein Terminal, in dem es als erstes nach den Tokens fragt.
 Hier muss man die Tokens aus dem letzten Schritt kopieren.
 
-**Dabei ist wichtig zu beachten, dass das Skript nut die Werte nach dem '=' verlangt. Auf dem Web-Interface wird etwas stehen wie: 
+**Dabei ist wichtig zu beachten, dass das Skript nur die Werte nach dem '=' verlangt. Auf dem Web-Interface wird etwas stehen wie: **
 ````
 [default]
 aws_access_key_id=<DEIN_ACCESS_TOKEN>
