@@ -5,7 +5,6 @@
 - [Voraussetzungen](#voraussetzungen)
 - [Installation WSL](#installation-wsl)
 - [Installation AWS-CLI](#installation-aws-cli)
-- [Installation Git (Optional)](#installation-git-optional)
 - [Installation des Skriptes](#installation-des-skriptes)
 - [Anleitung zur Inbetriebnahme](#anleitung-zur-inbetriebnahme)
 - [Ausführung Skript](#ausführung-skript)
@@ -23,9 +22,6 @@
 Diese Projektarbeit wurde im Modul 346 von Yanic Schwob, Janis Bünter und Joel Bernauer durchgeführt.
 Dieses Repository enthält das Automatisierungsskript sowie die Dokumentation für unser Projekt im Modul 346 (Cloudlösungen konzipieren und realisieren)
 
-Dieses Repository enthält die Konfigurationsdateien, Automatisierungsskripte sowie die Dokumentation für unser Projekt im **Modul 346 (Cloudlösungen konzipieren und realisieren)**
-In dieser Datei befinden sich die grobe Infrastruktur, die Anleitung zur Ausführung der Skripte und Testfälle. Für eine genaue Erklärung des deploy_nextcloud.sh Skriptes.
-
 Wir setzen Nextcloud über das Archiv auf. Das Ganze läuft als Infrastructure as Code (IaC), damit man es in der Cloud sauber und reproduzierbar hochziehen kann. Der Webserver und die Datenbank laufen auf getrennten Servern, und die DB ist nur über eine interne IP erreichbar.
 
 ## Idee, Sinn und Zweck
@@ -36,9 +32,9 @@ Der Auftrag bzw. die Idee war es, eine Archiv Version von Nextcloud und einen Da
 Wir haben uns also entschieden, das Skript mit 2 Cloud-Init Dateien integriert zu bauen, damit man die Cloud-Init Dateien nicht zusätzlich herunterladen muss. 
 
 Hier folgt der grobe Skript Ablauf:
+- Es erstellt die nötigen Port-Regeln und Sicherheitsgruppen
 - Es erstellt 2 EC2-Instanzen
 - Es speichert die beiden Cloud-Init Dateien lokal unter ```/tmp/nc_db_cloud_init.yaml``` und ```/tmp/nc_web_cloud_init.yaml```
-- Es erstellt die nötigen Port-Regeln und Sicherheitsgruppen
 - Es startet die beiden EC2-Instanzen mit den Cloud-Init Dateien
 - Es löscht die Cloud-Init Dateien wieder
 - Es wartet, bis Nextcloud funktionsbereit ist und gibt die Daten im Terminal aus
@@ -69,6 +65,12 @@ Dies installiert die Ubuntu CLI, sie ist per ```wsl``` aufrufbar.
 ### Installation AWS-CLI
 Die Installation stellt dem Skript die nötigen Befehle zur Verfügung, um mit dem AWS Lab zu kommunizieren. Sie erleichtern viel Arbeit und ist für Automationszwecke essenziell, da man sonst alles über das Web-UI managen müsste.
 
+Für den nächsten Befehl ist unzip wichtig:
+
+````bash
+sudo apt install -y curl unzip
+````
+
 Die AWS-CLI installiert man durch folgende Befehle auf der Ubuntu CLI:
 ````bash
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
@@ -78,30 +80,9 @@ sudo ./aws/install
 
 Die Vollständigkeit der Installation kann mit ```aws --version``` überprüft werden.
 
-Danach kann man durch ```aws configure``` seinen Account bzw. seine Einstellungen konfigurieren.
+Danach kann man seinen Account bzw. seine Einstellungen konfigurieren.
 Mehr Infos finden Sie auf der offiziellen Dokumentation von AWS: [Dokumentation AWS-CLI](https://aws.amazon.com/de/cli/)
 
----
-
-### Installation Git (Optional)
-Für das einfachere Managen unseres Skriptes empfehlen wir, Git herunterzuladen.
-Git kann durch 
-````bash
-sudo apt install -y git
-````
-
-Das überprüfen der Vollständigkeit der Installation kann durch ```git --version``` gewährleistet werden.
-
-Danach muss man seinen Github Account mit dem Git in der Ubuntu CLI verbinden. Das geschieht durch:
-
-````bash
-git config --global user.name "Dein Name"
-git config --global user.email "deine@email.ch"
-````
-
-Danach fragt es nach der Anmeldung per Weboberfläche.
-
-Durch die Installation von Git auf der CLI kann man unser Repository einfach klonen und erweitern oder verändern. 
 
 ## Installation des Skriptes
 Das Skript kann einfach durch 
@@ -136,12 +117,12 @@ Soweit sollten mindestens folgende Schritte erledigt sein:
 - Skript heruntergeladen
 - AWS Lab gestartet
 
-Das Skript kann man durch ```./deploy_nextcloud.sh/``` ausführen.
+Das Skript kann man durch ```./deploy_nextcloud.sh``` ausführen.
 
 Es öffnet sich ein Terminal, in dem es als erstes nach den Tokens fragt.
 Hier muss man die Tokens aus dem letzten Schritt kopieren.
 
-**Dabei ist wichtig zu beachten, dass das Skript nur die Werte nach dem '=' verlangt. Auf dem Web-Interface wird etwas stehen wie: **
+**Dabei ist wichtig zu beachten, dass das Skript nur die Werte nach dem '=' verlangt. Auf dem Web-Interface wird etwas stehen wie:**
 ````
 [default]
 aws_access_key_id=<DEIN_ACCESS_TOKEN>
@@ -155,10 +136,9 @@ Danach fragt es nach der Region, Standard bei unserem Lab ist 'us-east-1'.
 
 Die Keypair Abfrage kann man in unserem Fall leer lassen.
 
-Dass Skript wird schlussendlich ausgeführt.
-
 ![Screenshot vom Terminal, Warteanimation während das Skript den Nextcloud Server hochfährt](https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer/blob/main/Bilder/warten.png)
 
+Das Skript wird schlussendlich ausgeführt.
 
 In dem Screenshot kann man sehen, wie schlussendlich das Terminal aussieht, sobald das Skript fertig ist.
 Hinweis: Das Skript gibt die Login Daten für die Installation erst aus, wenn der Nextcloud Server funktionsfähig ist.
