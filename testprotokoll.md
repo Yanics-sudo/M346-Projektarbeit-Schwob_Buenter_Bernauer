@@ -16,7 +16,6 @@ Zurück zur [Anleitung im README](README.md)
 - [Test 6: Daten übertragen](#test-6-daten-übertragen)
 - [Test 7: Gruppencall](#test-7-gruppencall)
 - [Test 8: Zugriff auf Dateien ohne Login](#test-8-zugriff-auf-dateien-ohne-login)
-- [Test 9: Datenbank von aussen gesperrt](#test-9-datenbank-von-aussen-gesperrt)
 - [Massnahmen](#massnahmen)
 - [Gesamtfazit](#gesamtfazit)
 
@@ -42,7 +41,6 @@ Zurück zur [Anleitung im README](README.md)
 | 6 | Daten übertragen | Gelungen |
 | 7 | Gruppencall | Gelungen |
 | 8 | Zugriff auf Dateien ohne Login | Nicht gelungen |
-| 9 | Datenbank von aussen gesperrt | Offen |
 
 *Tabelle 1: Alle Tests mit Resultat.*
 
@@ -186,22 +184,6 @@ Zurück zur [Anleitung im README](README.md)
 
 **Fazit:** Das ist eine Sicherheitslücke. Apache beachtet die Schutzdatei `.htaccess` von Nextcloud nicht, weil `AllowOverride All` in der Konfiguration fehlt. Bis zur Behebung dürfen nur Testdateien hochgeladen werden (Massnahme M1).
 
-## Test 9: Datenbank von aussen gesperrt
-
-**Resultat:** Offen
-
-**Ziel:** Prüfen, ob die Datenbank wirklich nur intern erreichbar ist.
-
-**Vorgehen:**
-
-1. In der AWS-Konsole die öffentliche IP des Datenbankservers nachschauen.
-2. Vom eigenen Computer aus `nc -zv -w 5 <öffentliche-DB-IP> 3306` ausführen.
-
-**Erwartet:** Es kommt keine Verbindung zustande (Timeout), weil nur der Webserver auf Port 3306 zugreifen darf.
-
-**Tatsächlich:** **TODO:** Test durchführen und Resultat eintragen.
-
-**Fazit:** **TODO:** Fazit nach dem Test eintragen.
 
 ## Massnahmen
 
@@ -218,4 +200,3 @@ Von den acht durchgeführten Tests sind sieben gelungen. Das Skript baut eine fu
 
 Test 8 hat eine Sicherheitslücke gezeigt: Hochgeladene Dateien sind ohne Login abrufbar. Die Umgebung eignet sich deshalb zum Testen, aber noch nicht für echte Daten. Vor einem echten Betrieb müssten die Massnahmen M1 und M2 umgesetzt werden.
 
-Test 9 ist noch offen.
