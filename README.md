@@ -1,8 +1,8 @@
 # M346-Projektarbeit-Schwob_Buenter_Bernauer
-Dieses Repository enthält die Konfigurationsdateien, Automatisierungsskripte sowie die Dokumentation für unser Projekt im **Modul 346 (Cloudlösungen konzipieren und realisieren)** am GBSSG
-In dieser Datei befinden sich die grobe Infrastruktur, die Anleitung zur Ausführung der Skripte und Testfälle. Für eine genaue Erklärung des deploy_nextcloud.sh Skriptes, begeben Sie sich bitte zum [[pseudo.code.md]]
+Dieses Repository enthält die Konfigurationsdateien, Automatisierungsskripte sowie die Dokumentation für unser Projekt im **Modul 346 (Cloudlösungen konzipieren und realisieren)**
+In dieser Datei befinden sich die grobe Infrastruktur, die Anleitung zur Ausführung der Skripte und Testfälle. Für eine genaue Erklärung des deploy_nextcloud.sh Skriptes.
 
-Wir setzen **Nextcloud** über das Archiv auf, also **ohne Docker** und **ohne Web Installer**. Das Ganze läuft als Infrastructure as Code (IaC), damit man es in der Cloud sauber und reproduzierbar hochziehen kann. Der Webserver und die Datenbank laufen auf getrennten Servern, und die DB ist nur über eine interne IP erreichbar.
+Wir setzen **Nextcloud** über das Archiv auf.  Das Ganze läuft als Infrastructure as Code (IaC), damit man es in der Cloud sauber und reproduzierbar hochziehen kann. Der Webserver und die Datenbank laufen auf getrennten Servern, und die DB ist nur über eine interne IP erreichbar.
 
 Um das Projekt fehlerfrei Inbetriebzunehmen folgende Schritte der Reihenfolge nach ausführen:
 1. https://awsacademy.instructure.com/login/canvas öffnen und sich mit dem User Account anmelden
