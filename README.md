@@ -44,7 +44,7 @@ Hier folgt der grobe Skript Ablauf:
 |---|---|---|---|
 | Janis Bünter | Skript (mithilfe von [Google Gemini](https://gemini.google.com)), Schlusskontrolle | 6 h | 8 h |
 | Joel Bernauer | [Testfälle und Testprotokoll](testprotokoll.md) | 2 h | 1 h |
-| Yanic Schwob | AWS-Lab, Struktur des README | 2 h | 3 h |
+| Yanic Schwob | Ausführen und Testen des Skripts mit AWS, Verbesserungsideen am Skript umsetzen, Testen von Nextcloud, Anpassen des README bezüglich Anleitung Inbetriebnahme des Skript, Dokumentation via WSL und GUI, Verwaltung und Erstellen des Git-Labs,  | 5 h | 7 h |
 
 *Tabelle 1: Aufgaben und Zeitaufwand, nachträglich erfasst.*
 
