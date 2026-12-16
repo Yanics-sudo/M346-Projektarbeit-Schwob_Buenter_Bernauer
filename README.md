@@ -23,7 +23,7 @@ Um das Projekt fehlerfrei in Betrieb zu nehmen folgende Schritte der Reihenfolge
 5. AWS Tokens einzeln kopieren
 
 ### Skript in Linux oder Windows mit WSL Ubuntu in Betrieb nehmen
-1. WSL starten und das Repository klonen (`git clone <https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer.git>` und in den Ordner wechseln) oder den Inhalt des Skriptes `deploy_nextcloud.sh` einfügen.
+1. WSL starten und das Repository klonen (`git clone https://github.com/Yanics-sudo/M346-Projektarbeit-Schwob_Buenter_Bernauer.git` und in den Ordner wechseln) oder den Inhalt des Skriptes `deploy_nextcloud.sh` einfügen.
 2. Falls keine Rechte zum Ausführen -> `chmod +x deploy_nextcloud.sh`
 3. Skript mit `./deploy_nextcloud.sh` starten und die drei Tokens nacheinander in die Konsole kopieren
 4. Region einstellen (`us-east-1`) und Key-Pairs mit Enter überspringen
